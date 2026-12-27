@@ -1,6 +1,6 @@
 <p align="center"><a href="https://gdi.js.org"><img src="img/banner.svg" alt="Google Drive Index" width="100%"></a></p>
 
-<p align="center"><a href="https://gdi.js.org"><b>Website and guide: gdi.js.org</b></a> · <a href="https://gitlab.com/GoogleDriveIndex/Google-Drive-Index">Source code</a> · <a href="https://www.npmjs.com/package/@googledrive/index">npm</a></p>
+<p align="center"><a href="https://gdi.js.org"><b>Website and guide: gdi.js.org</b></a> · <a href="https://gdi-demo.tvui7ymx2crbhdgqa31ipvv14iwdx3t419yw3w8zjdxqcstlmxoqm3hfzv2brpu.workers.dev">Live demo</a> · <a href="https://gitlab.com/GoogleDriveIndex/Google-Drive-Index">Source code</a> · <a href="https://www.npmjs.com/package/@googledrive/index">npm</a></p>
 
 > **The new system is here:** one button to install, a settings page at `/admin`, and no files to edit.
 
