@@ -33,6 +33,63 @@
     };
   });
 
+  // screenshots open here, one after another; after the last comes the first
+  var shots = all('.shots a');
+  if (shots.length && window.HTMLDialogElement) {
+    var at = 0, box = document.createElement('dialog'), from = null;
+    box.className = 'view';
+    box.setAttribute('aria-label', 'Screenshot viewer');
+    box.innerHTML = '<div class="view-bar"><span class="view-name"></span><span class="view-count" aria-live="polite"></span>' +
+      '<button type="button" data-v="close" aria-label="Close">✕</button></div><img alt=""><div class="view-wait" aria-hidden="true"></div>' +
+      '<button type="button" class="view-prev" data-v="prev" aria-label="Previous picture">‹</button>' +
+      '<button type="button" class="view-next" data-v="next" aria-label="Next picture">›</button>';
+    document.body.appendChild(box);
+    var img = box.querySelector('img'), wait = box.querySelector('.view-wait');
+    // way: 1 came from the right, -1 from the left, 0 just opened
+    var show = function (way) {
+      var link = shots[at], name = link.querySelector('img').alt;
+      img.style.opacity = 0;
+      wait.hidden = false;
+      img.onload = function () {
+        img.style.opacity = '';
+        wait.hidden = true;
+        if (img.animate) img.animate([{ opacity: 0, transform: calm ? 'none' : way ? 'translateX(' + way * 14 + '%) scale(.94)' : 'translateY(24px) scale(.82)' }, { opacity: 1, transform: 'none' }],
+          { duration: calm ? 150 : way ? 420 : 520, easing: 'cubic-bezier(.2,.9,.25,1.08)' });
+      };
+      img.src = link.href;
+      img.alt = name;
+      box.querySelector('.view-name').textContent = name;
+      box.querySelector('.view-count').textContent = (at + 1) + ' / ' + shots.length;
+      [1, -1].forEach(function (by) { new Image().src = shots[(at + by + shots.length) % shots.length].href; });
+    };
+    var step = function (by) { at = (at + by + shots.length) % shots.length; show(by); };
+    shots.forEach(function (link, i) {
+      link.addEventListener('click', function (e) {
+        // a new tab is still there for those who ask for it
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        at = i;
+        box.showModal();
+        show(0);
+      });
+    });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-v]');
+      if (!b) { if (e.target === box) box.close(); return; }
+      if (b.dataset.v === 'close') box.close();
+      else step(b.dataset.v === 'next' ? 1 : -1);
+    });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+    box.addEventListener('pointerdown', function (e) { from = e.target.closest('[data-v]') ? null : e.clientX; });
+    box.addEventListener('pointerup', function (e) {
+      if (from !== null && Math.abs(e.clientX - from) > 50) step(e.clientX < from ? 1 : -1);
+      from = null;
+    });
+  }
+
   // everything below is decoration
   if (calm) return;
 
