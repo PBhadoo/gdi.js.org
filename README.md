@@ -63,7 +63,7 @@ The database is created and connected for you.
 2. [Enable the Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com).
 3. Set up the OAuth consent screen (app name and your email, audience **External**), then **Publish app**.
 4. Under [Credentials](https://console.cloud.google.com/apis/credentials), create an **OAuth client ID** of type **Web application**.
-5. Add this redirect URI, with your own site address: `https://YOUR-SITE/admin/google/callback`
+5. Add this redirect URI, with your own site address: `https://YOUR-SITE/google/callback`
 6. Copy the Client ID and Client Secret.
 
 > If the consent screen stays in “Testing”, Google disconnects your site after 7 days.
@@ -100,7 +100,7 @@ Create a service account, download its JSON key, and add its email address as a 
 |---|---|
 | **Drives to show** | Name, ID and kind of each drive. You can ask sign-in for the file links of one drive only. |
 | **Site** | Name, video player, file sizes and times, download buttons, search across all drives, HEAD.md and README.md, storage bar, footer. |
-| **Visitors** | Extra users as `name:password`, one per line. Or “Sign in with Google” for listed addresses (add `https://YOUR-SITE/google_callback` to your OAuth client). |
+| **Visitors** | Extra users as `name:password`, one per line. Or “Sign in with Google” for listed addresses (add `https://YOUR-SITE/google/callback` to your OAuth client). |
 | **Security** | One sign-in per user, sign out on IP change, IP-locked links, link expiry, blocked countries and networks, folder passwords. |
 | **Account** | Change your admin name or password. |
 | **Software update** | Automatic daily updates, or press **Update software** to check now. |
@@ -131,7 +131,7 @@ The OAuth consent screen is still in “Testing”. Publish the app, then connec
 
 <details><summary>redirect_uri_mismatch at Google sign-in</summary>
 
-The redirect URI in your OAuth client must match your site address exactly, with `/admin/google/callback`.
+The redirect URI in your OAuth client must match your site address exactly, with `/google/callback`.
 
 </details>
 
