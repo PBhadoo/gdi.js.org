@@ -80,6 +80,8 @@ Create a service account, download its JSON key, and add its email address as a 
 2. Sign in with the name and password from the deploy page.
 3. Create your own admin account. The deploy-page login stops working after this.
 
+Later you can move the panel to an address only you know, under **Security → Panel address**.
+
 ### 6. Connect Drive and pick your drives
 
 1. Paste the Client ID and Secret, then press **Sign in with Google**.
@@ -102,23 +104,26 @@ Create a service account, download its JSON key, and add its email address as a 
 | **Site** | Name, video player, file sizes and times, download buttons, search across all drives, HEAD.md and README.md, storage bar, footer. |
 | **Visitors** | Extra users as `name:password`, one per line. Or “Sign in with Google” for listed addresses (add `https://YOUR-SITE/google/callback` to your OAuth client). |
 | **Security** | One sign-in per user, sign out on IP change, IP-locked links, link expiry, blocked countries and networks, folder passwords. |
-| **Account** | Change your admin name or password. |
+| **Account** | Change your admin name or password, add two-factor sign-in or a passkey. |
 | **Software update** | Automatic daily updates, or press **Update software** to check now. |
 
-## 🔜 Coming in the next version
-
-Built and waiting for the next release. Not in the version you can install today.
+## 🆕 New in version 2.7.0
 
 - **Members and roles:** which drives and kinds of files each person gets, signup window, invitations, access requests.
+- **Public links** without sign-in, with end date, browser limit and password.
+- **Delete** and **convert** files, both off until you switch them on.
+- **Two-factor sign-in and passkeys** for you and your members.
+- **A settings page** at `/settings` for every visitor, and an admin panel you can move away from `/admin`.
+- **Better search:** says when it is incomplete, can search drive by drive, finds shortcuts.
 - **Paid access** through Razorpay or PayPal. Not yet tried with real money.
 - **Downloads** counted once per file and connection, daily limits and an activity log.
 - **Email reports** and forgotten-password links through Resend.
 - **Encrypted** names, addresses, messages, logs and password hashes.
 - **Bot check** on every sign-in and sign-up, Google included.
 
-How each works: [the readme in the code repository](https://gitlab.com/GoogleDriveIndex/Google-Drive-Index/-/blob/roles/README.md).
+How each works: [the readme in the code repository](https://gitlab.com/GoogleDriveIndex/Google-Drive-Index/-/blob/master/README.md).
 
-## 🔐 Security of the next version
+## 🔐 Security
 
 Not end-to-end: whoever controls your Cloudflare account can read everything, and chat passes through Telegram.
 
@@ -129,7 +134,7 @@ Not end-to-end: whoever controls your Cloudflare account can read everything, an
 | The database alone | Names and messages unreadable; file names, roles, dates and amounts readable |
 | The project's npm package | Sites with automatic updates install the bad release |
 
-**Gaps:** no two-factor sign-in or passkeys yet; a password change does not sign out open browsers; password hashing is lighter than recommended on the free plan; download links work for whoever holds them unless the role ties them to the browser.
+**Gaps:** no passwordless sign-in yet; the owner's Google sign-in does not ask for a second step; a password change does not sign out open browsers; password hashing is lighter than recommended on the free plan; download links work for whoever holds them unless the role ties them to the browser.
 
 ## ✅ Do
 
@@ -237,4 +242,4 @@ The software is provided “as is”, without warranty of any kind. Use it at yo
 
 ---
 
-By [Parveen Bhadoo](https://x.com/ParveenBhadoo) · [Privacy Policy](https://gdi.js.org/privacy/)
+By [Parveen Bhadoo](https://x.com/ParveenBhadoo) · [Privacy Policy](https://gdi.js.org/privacy/) · [Terms of Use](https://gdi.js.org/terms/)
