@@ -105,6 +105,32 @@ Create a service account, download its JSON key, and add its email address as a 
 | **Account** | Change your admin name or password. |
 | **Software update** | Automatic daily updates, or press **Update software** to check now. |
 
+## 🔜 Coming in the next version
+
+Built and waiting for the next release. Not in the version you can install today.
+
+- **Members and roles:** which drives and kinds of files each person gets, signup window, invitations, access requests.
+- **Paid access** through Razorpay or PayPal. Not yet tried with real money.
+- **Downloads** counted once per file and connection, daily limits and an activity log.
+- **Email reports** and forgotten-password links through Resend.
+- **Encrypted** names, addresses, messages, logs and password hashes.
+- **Bot check** on every sign-in and sign-up, Google included.
+
+How each works: [the readme in the code repository](https://gitlab.com/GoogleDriveIndex/Google-Drive-Index/-/blob/roles/README.md).
+
+## 🔐 Security of the next version
+
+Not end-to-end: whoever controls your Cloudflare account can read everything, and chat passes through Telegram.
+
+| If this is taken | What follows |
+|---|---|
+| Your admin account | Member list and activity log read, members changed, site opened, **payment keys swapped so money goes to the intruder**, password changed. Saved keys stay hidden. Delete the secret `GDI_ADMIN`, then check every setting |
+| Your Cloudflare account or token | Everything |
+| The database alone | Names and messages unreadable; file names, roles, dates and amounts readable |
+| The project's npm package | Sites with automatic updates install the bad release |
+
+**Gaps:** no two-factor sign-in or passkeys yet; a password change does not sign out open browsers; password hashing is lighter than recommended on the free plan; download links work for whoever holds them unless the role ties them to the browser.
+
 ## ✅ Do
 
 - Keep sign-in switched on unless the files are meant to be public.
