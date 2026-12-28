@@ -107,19 +107,19 @@ Later you can move the panel to an address only you know, under **Security → P
 | **Account** | Change your admin name or password, add two-factor sign-in or a passkey. |
 | **Software update** | Automatic daily updates, or press **Update software** to check now. |
 
-## 🆕 New in version 2.7.0
+## 🆕 New in version 2.8.0
 
-- **Members and roles:** which drives and kinds of files each person gets, signup window, invitations, access requests.
-- **Public links** without sign-in, with end date, browser limit and password.
-- **Delete** and **convert** files, both off until you switch them on.
-- **Two-factor sign-in and passkeys** for you and your members.
-- **A settings page** at `/settings` for every visitor, and an admin panel you can move away from `/admin`.
-- **Better search:** says when it is incomplete, can search drive by drive, finds shortcuts.
-- **Paid access** through Razorpay or PayPal. Not yet tried with real money.
-- **Downloads** counted once per file and connection, daily limits and an activity log.
-- **Email reports** and forgotten-password links through Resend.
-- **Encrypted** names, addresses, messages, logs and password hashes.
-- **Bot check** on every sign-in and sign-up, Google included.
+- **Your language:** English and 23 more, including ten Indian languages. Picked from the visitor’s browser, set for the site, or chosen by each visitor.
+- **Install as an app:** Phones and computers can put your site on the home screen, with its name and logo.
+- **Favourites and continue watching:** Star files and folders, and pick a video up where it stopped. Kept in the visitor’s browser.
+- **Next episode:** When a video ends, the next one in the folder starts after a short countdown.
+- **TVs and file apps:** Open your drives over WebDAV in VLC, Kodi and file apps, with a separate app password. Read only, off until you switch it on.
+- **Organise on the site:** New folder, rename and move, for roles you allow. Off until you switch it on.
+- **SEO:** Let search engines list the site (off by default), with your own tags, robots.txt and a sitemap.
+- **Your logo:** Your own logo, and an optional watermark of it behind every page.
+- **Folder-only access:** Give someone one folder, and nothing above or beside it can be reached.
+- **Sign-out on password change:** Other browsers are signed out, and the admin password can be switched off once you have a passkey or Google sign-in.
+- **Photo viewer:** Zoom by pinch, wheel or double tap; a tap leaves only the photo.
 
 How each works: [the readme in the code repository](https://gitlab.com/GoogleDriveIndex/Google-Drive-Index/-/blob/master/README.md).
 
@@ -134,7 +134,7 @@ Not end-to-end: whoever controls your Cloudflare account can read everything, an
 | The database alone | Names and messages unreadable; file names, roles, dates and amounts readable |
 | The project's npm package | Sites with automatic updates install the bad release |
 
-**Gaps:** no passwordless sign-in yet; the owner's Google sign-in does not ask for a second step; a password change does not sign out open browsers; password hashing is lighter than recommended on the free plan; download links work for whoever holds them unless the role ties them to the browser.
+**Gaps:** the owner's Google sign-in does not ask for a second step; a WebDAV app password reads files without a second step; password hashing is lighter than recommended on the free plan; download links work for whoever holds them unless the role ties them to the browser.
 
 ## ✅ Do
 
